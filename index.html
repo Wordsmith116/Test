@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emmett Douglas — Hair Stylist</title>
+  <meta name="description" content="Emmett Douglas, hair stylist at Gordon Salon. Gender-affirming cuts, curly hair, alternative & punk cuts, fashion color, and blowouts in the Chicagoland area." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1a1430;
+      --cream: #fff8f0;
+      --magenta: #ff3d81;
+      --violet: #7b2ff7;
+      --teal: #16c2c2;
+      --amber: #ffb43d;
+      --lime: #c6f432;
+      --shadow: 0 18px 50px -20px rgba(26, 20, 48, 0.45);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.05; }
+
+    a { color: inherit; }
+
+    .wrap { width: min(1140px, 92vw); margin: 0 auto; }
+
+    /* ---------- NAV ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 248, 240, 0.78);
+      border-bottom: 1px solid rgba(26, 20, 48, 0.07);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 0;
+    }
+    .logo {
+      font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.35rem;
+      letter-spacing: -0.01em;
+    }
+    .logo span {
+      background: linear-gradient(90deg, var(--magenta), var(--violet));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .nav-links { display: flex; gap: 1.8rem; align-items: center; }
+    .nav-links a { text-decoration: none; font-weight: 500; font-size: 0.97rem; position: relative; }
+    .nav-links a:not(.btn)::after {
+      content: ''; position: absolute; left: 0; bottom: -4px; height: 2px; width: 0;
+      background: linear-gradient(90deg, var(--magenta), var(--teal));
+      transition: width 0.25s ease;
+    }
+    .nav-links a:not(.btn):hover::after { width: 100%; }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 600;
+      padding: 0.7rem 1.4rem; border-radius: 999px;
+      background: linear-gradient(135deg, var(--magenta), var(--violet));
+      color: #fff; box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 22px 55px -18px rgba(123, 47, 247, 0.6); }
+    .btn.ghost {
+      background: transparent; color: var(--ink);
+      border: 2px solid var(--ink); box-shadow: none;
+    }
+    .btn.ghost:hover { background: var(--ink); color: var(--cream); }
+    .nav-toggle { display: none; }
+
+    /* ---------- HERO ---------- */
+    .hero { position: relative; padding: 4.5rem 0 5.5rem; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 3rem; align-items: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(123, 47, 247, 0.1); color: var(--violet);
+      font-weight: 600; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 0.45rem 0.95rem; border-radius: 999px; margin-bottom: 1.4rem;
+    }
+    .pill::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--magenta); }
+    .hero h1 { font-size: clamp(2.8rem, 6vw, 4.6rem); font-weight: 600; letter-spacing: -0.02em; }
+    .hero h1 em {
+      font-style: italic;
+      background: linear-gradient(120deg, var(--magenta), var(--violet) 55%, var(--teal));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p.lead { font-size: 1.2rem; max-width: 30ch; margin: 1.3rem 0 2rem; color: #4a4366; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .hero-photo {
+      position: relative; border-radius: 28px; overflow: hidden;
+      box-shadow: var(--shadow); aspect-ratio: 4 / 5;
+      border: 6px solid #fff;
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .blob {
+      position: absolute; border-radius: 50%; filter: blur(8px); opacity: 0.7; z-index: -1;
+    }
+    .blob.one { width: 240px; height: 240px; background: var(--amber); top: -40px; right: -30px; }
+    .blob.two { width: 200px; height: 200px; background: var(--teal); bottom: -50px; left: -40px; }
+    .float-tag {
+      position: absolute; background: #fff; border-radius: 16px; padding: 0.7rem 1rem;
+      box-shadow: var(--shadow); font-weight: 600; font-size: 0.9rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .float-tag.t1 { top: 1.2rem; left: -1.5rem; }
+    .float-tag.t2 { bottom: 1.5rem; right: -1.5rem; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+
+    /* marquee */
+    .marquee {
+      margin-top: 3.5rem; overflow: hidden;
+      border-top: 1px dashed rgba(26,20,48,0.15);
+      border-bottom: 1px dashed rgba(26,20,48,0.15);
+      padding: 0.9rem 0;
+    }
+    .marquee-track {
+      display: flex; gap: 2.5rem; width: max-content;
+      animation: scroll 22s linear infinite;
+      font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 600;
+    }
+    .marquee-track span { display: inline-flex; align-items: center; gap: 2.5rem; }
+    .marquee-track span::after { content: '✦'; color: var(--magenta); }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+
+    /* ---------- SPECIALTIES ---------- */
+    section { padding: 5rem 0; }
+    .sec-head { text-align: center; max-width: 40ch; margin: 0 auto 3rem; }
+    .sec-head h2 { font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 600; }
+    .sec-head p { color: #4a4366; margin-top: 0.8rem; }
+    .kicker {
+      text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; font-weight: 600;
+      color: var(--violet); margin-bottom: 0.6rem;
+    }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.4rem; }
+    .card {
+      background: #fff; border-radius: 22px; padding: 1.8rem;
+      box-shadow: 0 12px 30px -22px rgba(26,20,48,0.5);
+      border: 1px solid rgba(26,20,48,0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .card .ico {
+      width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+      font-size: 1.5rem; margin-bottom: 1rem;
+    }
+    .card h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .card p { font-size: 0.96rem; color: #4a4366; }
+    .c1 .ico { background: rgba(255,61,129,0.14); }
+    .c2 .ico { background: rgba(123,47,247,0.14); }
+    .c3 .ico { background: rgba(22,194,194,0.16); }
+    .c4 .ico { background: rgba(255,180,61,0.2); }
+    .c5 .ico { background: rgba(198,244,50,0.28); }
+
+    /* ---------- ABOUT ---------- */
+    .about { background: linear-gradient(160deg, #1a1430, #2d1b54); color: var(--cream); border-radius: 36px; }
+    .about .wrap { padding: 4.5rem 0; }
+    .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 3rem; align-items: center; }
+    .about h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; }
+    .about h2 em { font-style: italic; color: var(--lime); }
+    .about p { color: #d9d3ea; margin-top: 1.2rem; font-size: 1.08rem; }
+    .about-photo { border-radius: 24px; overflow: hidden; aspect-ratio: 1; box-shadow: var(--shadow); border: 5px solid rgba(255,255,255,0.1); }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .stats { display: flex; gap: 2.5rem; margin-top: 2rem; flex-wrap: wrap; }
+    .stat .n { font-family: 'Fraunces', serif; font-size: 2.2rem; font-weight: 700; color: var(--amber); }
+    .stat .l { font-size: 0.85rem; color: #b9b1d0; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* ---------- CTA ---------- */
+    .cta-band { text-align: center; }
+    .cta-card {
+      background: linear-gradient(135deg, var(--magenta), var(--violet));
+      color: #fff; border-radius: 32px; padding: 4rem 2rem; position: relative; overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .cta-card h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 600; }
+    .cta-card p { max-width: 44ch; margin: 1rem auto 2rem; font-size: 1.1rem; opacity: 0.95; }
+    .cta-card .btn { background: #fff; color: var(--violet); }
+    .cta-card .btn:hover { background: var(--lime); color: var(--ink); }
+    .cta-card .spark { position: absolute; font-size: 4rem; opacity: 0.25; }
+
+    /* ---------- FOOTER ---------- */
+    footer { padding: 3rem 0; border-top: 1px solid rgba(26,20,48,0.08); }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+    .foot-links { display: flex; gap: 1.5rem; }
+    .foot-links a { text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+    .foot-links a:hover { color: var(--magenta); }
+    .muted { color: #6b6488; font-size: 0.9rem; }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 860px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero-photo { order: -1; max-width: 420px; margin: 0 auto; }
+      .about-photo { max-width: 360px; margin: 0 auto; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap nav-inner">
+      <div class="logo">Emmett<span>Douglas</span></div>
+      <div class="nav-links">
+        <a href="#specialties">Specialties</a>
+        <a href="#about">About</a>
+        <a href="#book" class="btn">Book a Chair</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="pill">Stylist at Gordon Salon</span>
+        <h1>Hair that feels <em>like you.</em></h1>
+        <p class="lead">Gender-affirming cuts, curls, color &amp; bold looks — crafted with care in the Chicagoland area.</p>
+        <div class="hero-cta">
+          <a href="#book" class="btn">Book an Appointment</a>
+          <a href="#about" class="btn ghost">Meet Emmett</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <span class="blob one"></span>
+        <span class="blob two"></span>
+        <img src="assets/salon-chair.jpeg" alt="Emmett Douglas's styling chair at Gordon Salon" />
+        <div class="float-tag t1"><span class="dot" style="background:var(--magenta)"></span> Fashion Color</div>
+        <div class="float-tag t2"><span class="dot" style="background:var(--teal)"></span> Curly Specialist</div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="marquee">
+        <div class="marquee-track">
+          <span>Gender-Affirming Cuts</span><span>Curly Hair</span><span>Alternative &amp; Punk</span><span>Fashion Color</span><span>Blowouts</span>
+          <span>Gender-Affirming Cuts</span><span>Curly Hair</span><span>Alternative &amp; Punk</span><span>Fashion Color</span><span>Blowouts</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SPECIALTIES -->
+  <section id="specialties">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">What I do best</div>
+        <h2>Looks built around <em>your</em> self-expression</h2>
+        <p>Every chair starts with who you are. Here's where I love to play.</p>
+      </div>
+      <div class="cards">
+        <div class="card c1">
+          <div class="ico">💇</div>
+          <h3>Gender-Affirming Cuts</h3>
+          <p>Cuts that help you see yourself — shaped to fit who you are, exactly as you are.</p>
+        </div>
+        <div class="card c2">
+          <div class="ico">🌀</div>
+          <h3>Curly Hair</h3>
+          <p>An affinity for curls — defining texture, shape, and movement that works with your pattern.</p>
+        </div>
+        <div class="card c3">
+          <div class="ico">🤘</div>
+          <h3>Alternative &amp; Punk</h3>
+          <p>Edgy, expressive cuts inspired by the alternative subcultures I love.</p>
+        </div>
+        <div class="card c4">
+          <div class="ico">🎨</div>
+          <h3>Fashion Color</h3>
+          <p>Vivid, statement-making color for looks that turn heads and feel like you.</p>
+        </div>
+        <div class="card c5">
+          <div class="ico">💨</div>
+          <h3>Blowouts</h3>
+          <p>Smooth, polished finishes for the days you want to feel a little extra.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about">
+        <div class="wrap about-grid">
+          <div class="about-photo">
+            <img src="assets/salon-chair.jpeg" alt="Emmett's station at Gordon Salon" />
+          </div>
+          <div>
+            <div class="kicker" style="color:var(--lime)">Meet your stylist</div>
+            <h2>Making people feel <em>like themselves.</em></h2>
+            <p>Emmett's passion is making people feel like themselves. He knows how important hair is to one's self-expression and has an affinity for gender-affirming haircuts, curly hair, alternative/punk cuts, fashion color, and blowouts.</p>
+            <p>As an avid music lover, he takes inspiration from alternative subcultures in both his own style and when creating fun looks in the salon.</p>
+            <div class="stats">
+              <div class="stat"><div class="n">4</div><div class="l">Chicagoland Locations</div></div>
+              <div class="stat"><div class="n">65+</div><div class="l">Team of Artists</div></div>
+              <div class="stat"><div class="n">Aveda</div><div class="l">Lifestyle Salon</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="book" class="cta-band">
+    <div class="wrap">
+      <div class="cta-card">
+        <span class="spark" style="top:1rem;left:2rem;">✦</span>
+        <span class="spark" style="bottom:1rem;right:3rem;font-size:5rem;">✶</span>
+        <h2>Ready for your next look?</h2>
+        <p>Book a chair with Emmett at Gordon Salon and let's create something that feels unmistakably you.</p>
+        <a href="https://gordonsalon.com/" class="btn" target="_blank" rel="noopener">Book at Gordon Salon</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap foot-inner">
+      <div class="logo">Emmett<span>Douglas</span></div>
+      <div class="foot-links">
+        <a href="#specialties">Specialties</a>
+        <a href="#about">About</a>
+        <a href="https://gordonsalon.com/" target="_blank" rel="noopener">Gordon Salon</a>
+      </div>
+      <div class="muted">© 2026 Emmett Douglas · Stylist at Gordon Salon</div>
+    </div>
+  </footer>
+
+</body>
+</html>
